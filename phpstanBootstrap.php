@@ -58,6 +58,11 @@ foreach ($bootstrapFiles as $bootstrapFile) {
       $api3GenericFiles = glob("$civiCrmCoreDir/api/v3/Generic/*.php");
       array_map(fn ($file) => require_once $file, $api3GenericFiles);
 
+      // Make functions in files like "api/v3/Membership.php" available when added to the configuration.
+      foreach ($container->getParameter('civicrm')['scanFiles']['core'] ?? [] as $file) {
+        require_once "$civiCrmCoreDir/$file";
+      }
+
       $loader = new ClassLoader();
       $loader->addClassMap([
         'civicrm_api3' => "$civiCrmCoreDir/api/class.api.php",
